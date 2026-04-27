@@ -1,31 +1,31 @@
 [
   {
     "content": "Phase 1 POC: Minimal forms → MongoDB backend + Python test script",
-    "status": "in_progress"
+    "status": "completed"
   },
   {
     "content": "Phase 2: Get design guidelines from design_agent",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "content": "Phase 2: Expand backend (auth, journal CMS, coaches, admin) + seed data",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "content": "Phase 2: Frontend — public pages (Home/Method/Membership/Coaches/About/Journal)",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "content": "Phase 2: Frontend — Admin panel (login, inbox, journal CMS, coach CRUD)",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "content": "Phase 2: Write 3-4 sample journal posts + 4 coach profiles (seed)",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "content": "Phase 2: End-to-end testing with testing_agent_v3 covering all user stories",
-    "status": "pending"
+    "status": "in_progress"
   },
   {
     "content": "Phase 2: Fix all issues reported by testing agent",

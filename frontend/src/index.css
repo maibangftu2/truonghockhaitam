@@ -2,114 +2,202 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-    margin: 0;
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-        sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+/* Inner Compass design tokens */
+:root {
+    --ic-bg: #FAFAF7;
+    --ic-surface: #FFFFFF;
+    --ic-subtle: #E1F5EE;
+    --ic-text: #1F2321;
+    --ic-muted: #5F5E5A;
+    --ic-border: rgba(8, 80, 65, 0.14);
+    --ic-border-strong: rgba(8, 80, 65, 0.22);
+    --ic-primary: #0F6E56;
+    --ic-primary-ink: #FAFAF7;
+    --ic-accent: #D85A30;
+    --ic-accent-ink: #FAFAF7;
+    --ic-dark: #085041;
+    --ic-ring: rgba(15, 110, 86, 0.35);
+    --ic-radius: 14px;
+    --ic-radius-btn: 10px;
+    --ic-shadow-xs: 0 1px 0 rgba(8,80,65,0.06);
+    --ic-shadow-sm: 0 1px 2px rgba(8,80,65,0.08), 0 1px 0 rgba(8,80,65,0.06);
+    --ic-shadow-md: 0 10px 24px rgba(8,80,65,0.10);
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-serif: 'Fraunces', ui-serif, Georgia, serif;
 }
 
-code {
-    font-family:
-        source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
-}
-
+/* Shadcn HSL bridge (teal-based) */
 @layer base {
     :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
+        --background: 48 25% 97%;
+        --foreground: 160 9% 13%;
         --card: 0 0% 100%;
-        --card-foreground: 0 0% 3.9%;
+        --card-foreground: 160 9% 13%;
         --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 3.9%;
-        --primary: 0 0% 9%;
-        --primary-foreground: 0 0% 98%;
-        --secondary: 0 0% 96.1%;
-        --secondary-foreground: 0 0% 9%;
-        --muted: 0 0% 96.1%;
-        --muted-foreground: 0 0% 45.1%;
-        --accent: 0 0% 96.1%;
-        --accent-foreground: 0 0% 9%;
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 89.8%;
-        --input: 0 0% 89.8%;
-        --ring: 0 0% 3.9%;
-        --chart-1: 12 76% 61%;
-        --chart-2: 173 58% 39%;
-        --chart-3: 197 37% 24%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
-        --radius: 0.5rem;
-    }
-    .dark {
-        --background: 0 0% 3.9%;
-        --foreground: 0 0% 98%;
-        --card: 0 0% 3.9%;
-        --card-foreground: 0 0% 98%;
-        --popover: 0 0% 3.9%;
-        --popover-foreground: 0 0% 98%;
-        --primary: 0 0% 98%;
-        --primary-foreground: 0 0% 9%;
-        --secondary: 0 0% 14.9%;
-        --secondary-foreground: 0 0% 98%;
-        --muted: 0 0% 14.9%;
-        --muted-foreground: 0 0% 63.9%;
-        --accent: 0 0% 14.9%;
-        --accent-foreground: 0 0% 98%;
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 14.9%;
-        --input: 0 0% 14.9%;
-        --ring: 0 0% 83.1%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
+        --popover-foreground: 160 9% 13%;
+        --primary: 165 77% 24%;
+        --primary-foreground: 48 25% 97%;
+        --secondary: 157 55% 92%;
+        --secondary-foreground: 167 88% 15%;
+        --muted: 45 10% 95%;
+        --muted-foreground: 42 4% 37%;
+        --accent: 15 67% 52%;
+        --accent-foreground: 48 25% 97%;
+        --destructive: 4 76% 40%;
+        --destructive-foreground: 48 25% 97%;
+        --border: 167 82% 17%;
+        --input: 160 5% 88%;
+        --ring: 165 77% 24%;
+        --radius: 0.625rem;
     }
 }
 
 @layer base {
     * {
-        @apply border-border;
+        border-color: var(--ic-border);
+    }
+    html, body, #root {
+        height: 100%;
     }
     body {
-        @apply bg-background text-foreground;
+        margin: 0;
+        font-family: var(--font-sans);
+        color: var(--ic-text);
+        background: var(--ic-bg);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
     }
+    ::selection {
+        background: rgba(15, 110, 86, 0.18);
+        color: var(--ic-dark);
+    }
+    a { color: var(--ic-primary); }
+    a:hover { color: var(--ic-dark); }
+    button, input, textarea, select { font-family: inherit; }
+    :focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 4px var(--ic-ring);
+        border-radius: 6px;
+    }
+    h1, h2, h3, h4 { letter-spacing: -0.01em; }
 }
 
-@layer base {
-    [data-debug-wrapper="true"] {
-        display: contents !important;
-    }
+/* Utilities */
+.ic-container { max-width: 1152px; margin-left: auto; margin-right: auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+@media (min-width: 640px) { .ic-container { padding-left: 1.5rem; padding-right: 1.5rem; } }
+@media (min-width: 1024px) { .ic-container { padding-left: 2rem; padding-right: 2rem; } }
 
-    [data-debug-wrapper="true"] > * {
-        margin-left: inherit;
-        margin-right: inherit;
-        margin-top: inherit;
-        margin-bottom: inherit;
-        padding-left: inherit;
-        padding-right: inherit;
-        padding-top: inherit;
-        padding-bottom: inherit;
-        column-gap: inherit;
-        row-gap: inherit;
-        gap: inherit;
-        border-left-width: inherit;
-        border-right-width: inherit;
-        border-top-width: inherit;
-        border-bottom-width: inherit;
-        border-left-style: inherit;
-        border-right-style: inherit;
-        border-top-style: inherit;
-        border-bottom-style: inherit;
-        border-left-color: inherit;
-        border-right-color: inherit;
-        border-top-color: inherit;
-        border-bottom-color: inherit;
-    }
+.font-serif { font-family: var(--font-serif); }
+.font-sans { font-family: var(--font-sans); }
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ic-muted);
 }
+
+.ic-hero-overlay {
+    background:
+      radial-gradient(900px 420px at 18% 18%, rgba(225,245,238,0.95) 0%, rgba(250,250,247,0.0) 60%),
+      radial-gradient(700px 360px at 82% 22%, rgba(225,245,238,0.75) 0%, rgba(250,250,247,0.0) 62%);
+}
+
+.ic-noise {
+    background-image: radial-gradient(rgba(8,80,65,0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.ic-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 0.5rem;
+    height: 44px; padding: 0 1.1rem;
+    border-radius: var(--ic-radius-btn);
+    font-size: 0.925rem; font-weight: 500;
+    transition: background-color 180ms cubic-bezier(.2,.8,.2,1), color 180ms cubic-bezier(.2,.8,.2,1), transform 180ms cubic-bezier(.2,.8,.2,1), box-shadow 180ms cubic-bezier(.2,.8,.2,1), border-color 180ms cubic-bezier(.2,.8,.2,1);
+    cursor: pointer;
+    user-select: none;
+}
+.ic-btn:hover { transform: translateY(-1px); }
+.ic-btn:active { transform: translateY(0); }
+.ic-btn-primary { background: var(--ic-primary); color: var(--ic-primary-ink); }
+.ic-btn-primary:hover { background: var(--ic-dark); box-shadow: var(--ic-shadow-sm); color: var(--ic-primary-ink); }
+.ic-btn-secondary { background: var(--ic-surface); color: var(--ic-dark); border: 1px solid var(--ic-border-strong); }
+.ic-btn-secondary:hover { border-color: rgba(8,80,65,0.42); box-shadow: var(--ic-shadow-sm); color: var(--ic-dark); }
+.ic-btn-ghost { background: transparent; color: var(--ic-primary); }
+.ic-btn-ghost:hover { background: rgba(225,245,238,0.7); color: var(--ic-dark); }
+.ic-btn-accent { background: var(--ic-accent); color: var(--ic-accent-ink); }
+.ic-btn-accent:hover { background: #C24F2A; color: var(--ic-accent-ink); }
+
+.ic-card {
+    background: var(--ic-surface);
+    border: 1px solid var(--ic-border);
+    border-radius: var(--ic-radius);
+    box-shadow: var(--ic-shadow-xs);
+}
+
+.ic-input {
+    width: 100%;
+    height: 44px;
+    background: var(--ic-surface);
+    border: 1px solid var(--ic-border);
+    border-radius: 10px;
+    padding: 0 0.875rem;
+    color: var(--ic-text);
+    font-size: 0.9375rem;
+    transition: border-color 180ms, box-shadow 180ms;
+}
+.ic-input:focus {
+    outline: none;
+    border-color: rgba(15,110,86,0.4);
+    box-shadow: 0 0 0 4px var(--ic-ring);
+}
+.ic-textarea {
+    width: 100%;
+    min-height: 120px;
+    background: var(--ic-surface);
+    border: 1px solid var(--ic-border);
+    border-radius: 10px;
+    padding: 0.75rem 0.875rem;
+    color: var(--ic-text);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    resize: vertical;
+    transition: border-color 180ms, box-shadow 180ms;
+}
+.ic-textarea:focus { outline: none; border-color: rgba(15,110,86,0.4); box-shadow: 0 0 0 4px var(--ic-ring); }
+
+.ic-link-underline { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: rgba(15,110,86,0.35); }
+
+.ic-section { padding-top: 72px; padding-bottom: 72px; }
+@media (min-width: 1024px) { .ic-section { padding-top: 112px; padding-bottom: 112px; } }
+
+.ic-fade-up { opacity: 0; transform: translateY(10px); transition: opacity 600ms cubic-bezier(.16,1,.3,1), transform 600ms cubic-bezier(.16,1,.3,1); }
+.ic-fade-up.is-visible { opacity: 1; transform: translateY(0); }
+
+@keyframes icCompassSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.ic-compass-slow { animation: icCompassSpin 32s linear infinite; transform-origin: center; }
+
+@media (prefers-reduced-motion: reduce) {
+    .ic-compass-slow { animation: none; }
+    .ic-fade-up { opacity: 1; transform: none; transition: none; }
+    .ic-btn { transition: none; }
+}
+
+/* Prose for journal posts */
+.ic-prose {
+    font-family: var(--font-serif);
+    color: var(--ic-text);
+    line-height: 1.75;
+    font-size: 1.0625rem;
+}
+.ic-prose p { margin: 0 0 1.1em 0; }
+.ic-prose p + p { margin-top: 0; }
+.ic-prose h2 { font-family: var(--font-sans); font-size: 1.25rem; font-weight: 600; margin: 2em 0 0.6em; letter-spacing: -0.01em; }
+.ic-prose blockquote { border-left: 3px solid var(--ic-primary); padding-left: 1rem; margin: 1.25em 0; color: var(--ic-muted); }
+.ic-prose strong { font-weight: 600; }
+
+/* Admin shell table tweaks */
+.ic-admin-card { background: var(--ic-surface); border: 1px solid var(--ic-border); border-radius: var(--ic-radius); }

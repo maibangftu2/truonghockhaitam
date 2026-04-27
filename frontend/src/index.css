@@ -186,6 +186,11 @@
     .ic-btn { transition: none; }
 }
 
+/* Placeholders on dark inputs */
+.ic-input::placeholder, .ic-textarea::placeholder { color: rgba(95,94,90,0.65); }
+.ic-input.on-dark, .ic-textarea.on-dark { background: #0A3D33; border-color: rgba(255,255,255,0.14); color: var(--ic-primary-ink); }
+.ic-input.on-dark::placeholder, .ic-textarea.on-dark::placeholder { color: rgba(250,250,247,0.55); }
+
 /* Prose for journal posts */
 .ic-prose {
     font-family: var(--font-serif);

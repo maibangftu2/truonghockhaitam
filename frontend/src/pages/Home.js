@@ -65,7 +65,7 @@ export default function Home() {
           <div className="lg:col-span-7">
             <div className="eyebrow" data-testid="hero-eyebrow">Trường Học Khai Tâm · Inner Compass</div>
             <h1
-              className="mt-5 font-serif text-[40px] sm:text-[52px] lg:text-[64px] leading-[1.02] tracking-[-0.02em]"
+              className="mt-5 font-serif text-[34px] sm:text-[52px] lg:text-[64px] leading-[1.05] tracking-[-0.02em]"
               style={{ color: "var(--ic-dark)" }}
               data-testid="hero-headline"
             >
@@ -228,23 +228,21 @@ export default function Home() {
           <form className="lg:col-span-5 flex flex-col gap-3" onSubmit={quickJoin} data-testid="home-final-form">
             <input
               type="text"
-              className="ic-input"
+              className="ic-input on-dark"
               placeholder="Your name (optional)"
               value={joinName}
               onChange={(e) => setJoinName(e.target.value)}
               aria-label="Your name"
-              style={{ background: "#0A3D33", borderColor: "rgba(255,255,255,0.12)", color: "var(--ic-primary-ink)" }}
               data-testid="home-final-name"
             />
             <input
               type="email"
               required
-              className="ic-input"
+              className="ic-input on-dark"
               placeholder="you@example.com"
               value={joinEmail}
               onChange={(e) => setJoinEmail(e.target.value)}
               aria-label="Email"
-              style={{ background: "#0A3D33", borderColor: "rgba(255,255,255,0.12)", color: "var(--ic-primary-ink)" }}
               data-testid="home-final-email"
             />
             <button type="submit" disabled={sending} className="ic-btn" style={{ background: "#FAFAF7", color: "var(--ic-dark)" }} data-testid="home-final-submit">
